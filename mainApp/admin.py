@@ -1,3 +1,5 @@
 from django.contrib import admin
+from .models import SedeJudicial, Oficina
 
-# Register your models here.
+admin.site.register(SedeJudicial)
+admin.site.register(Oficina)

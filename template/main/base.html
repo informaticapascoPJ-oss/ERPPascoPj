@@ -8,7 +8,8 @@
 	<meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
 	<!-- VENDOR CSS -->
-	<link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.min.css' %}">
+	<link rel="stylesheet" href="{% static 'vendor/bootstrap/css/bootstrap.css' %}">
+	
 	<link rel="stylesheet" href="{% static 'vendor/font-awesome/css/font-awesome.min.css' %}">
 	<link rel="stylesheet" href="{% static 'vendor/linearicons/style.css' %}">
 	<link rel="stylesheet" href="{% static 'vendor/chartist/css/chartist-custom.css' %}">
@@ -33,11 +34,19 @@
         {% block content %}
         
         {% endblock %}
+	
+		<div class="clearfix"></div>
+    	{% include 'main/footer.html' %}
     </div>
     <!-- END WRAPPER -->
-    <div class="clearfix"></div>
-    {% include 'main/footer.html' %}
-    <!-- Javascript -->
+
+	<!-- producción
+		 notificaciones
+		 audiencias
+		 ingresos
+		 resoluciones -->
+
+	<!-- Javascript -->
 	<script src="{% static 'vendor/jquery/jquery.min.js' %}"></script>
 	<script src="{% static 'vendor/bootstrap/js/bootstrap.min.js' %}"></script>
 	<script src="{% static 'vendor/jquery-slimscroll/jquery.slimscroll.min.js' %}"></script>

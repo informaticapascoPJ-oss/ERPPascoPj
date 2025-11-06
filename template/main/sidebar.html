@@ -5,8 +5,20 @@
     <div class="sidebar-scroll">
         <nav>
             <ul class="nav">
-                <li><a href="{% url 'index' %}" class="active"><i class="lnr lnr-home"></i> <span>Dashboard</span></a></li>
-                <li><a href="{% url 'elements' %}" class=""><i class="lnr lnr-code"></i> <span>Elements</span></a></li>
+                <li><a href="{% url 'index' %}" class="active"><i class="lnr lnr-home"></i> <span>Inicio</span></a></li>
+                <li>
+                    <a href="#subPages" data-toggle="collapse" class="collapsed"><i class="lnr lnr-file-empty"></i> <span>Reportes</span> <i class="icon-submenu lnr lnr-chevron-left"></i></a>
+                    <div id="subPages" class="collapse ">
+                        <ul class="nav">
+                            <li><a href="{% url 'produccion' %}" class="">Produccion</a></li>
+                            <li><a href="{% url 'produccion' %}" class="">Resoluciones</a></li>
+                            <li><a href="{% url 'produccion' %}" class="">Notificaciones</a></li>
+                            <li><a href="{% url 'produccion' %}" class="">Audiencias</a></li>
+                            <li><a href="{% url 'produccion' %}" class="">Ingresos</a></li>
+                        </ul>
+                    </div>
+                </li>
+                <li><a href="{% url 'visitas' %}" class=""><i class="lnr lnr-code"></i> <span>Visitas</span></a></li>
                 <li><a href="{% url 'charts' %}" class=""><i class="lnr lnr-chart-bars"></i> <span>Charts</span></a></li>
                 <li><a href="{% url 'panels' %}" class=""><i class="lnr lnr-cog"></i> <span>Panels</span></a></li>
                 <li><a href="{% url 'notifications' %}" class=""><i class="lnr lnr-alarm"></i> <span>Notifications</span></a></li>
