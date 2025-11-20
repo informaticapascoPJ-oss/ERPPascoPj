@@ -55,6 +55,88 @@
 	<script src="{% static 'scripts/klorofil-common.js' %}"></script>
 
 	<script src="{% static 'App/js/dashboard.js' %}"></script>
-	<script src="{% static 'App/js/charts.js' %}"></script>
+	<!-- <script src="{% static 'App/js/charts.js' %}"></script> -->
+	<script>
+		document.addEventListener('DOMContentLoaded', function() {
+			const dniSearchInput = document.getElementById('dni-search-input');
+			const dniHiddenInput = document.getElementById('dni-hidden-input');
+			const btnBuscarDni = document.getElementById('btn-buscar-dni');
+			const oficinaSelect = document.getElementById('oficina-select');
+			const btnRegistrarEntrada = document.getElementById('btn-registrar-entrada');
+			const resultadoBusqueda = document.getElementById('resultado-busqueda');
+
+			// Función para limpiar y restablecer el estado inicial
+			function resetFormState() {
+				resultadoBusqueda.style.display = 'none';
+				resultadoBusqueda.className = 'alert';
+				dniHiddenInput.value = '';
+				// Deshabilitar Select y Botón
+				oficinaSelect.disabled = true;
+				btnRegistrarEntrada.disabled = true;
+			}
+			
+			// Inicializa el estado del formulario
+			resetFormState();
+
+			// 1. Manejador del botón Buscar
+			btnBuscarDni.addEventListener('click', function() {
+				resetFormState();
+				const dni = dniSearchInput.value.trim();
+
+				if (dni.length === 0) {
+					resultadoBusqueda.textContent = '⚠️ Ingrese un DNI para buscar.';
+					resultadoBusqueda.className = 'alert alert-warning';
+					resultadoBusqueda.style.display = 'block';
+					return;
+				}
+
+				// Realizar la petición AJAX (Usando el nombre de URL local)
+				fetch(`{% url 'buscar_usuario_dni_url' %}?dni=${dni}`, {
+					method: 'GET',
+					// Asegura que la solicitud se identifique como AJAX
+					headers: {
+						'X-Requested-With': 'XMLHttpRequest'
+					}
+				})
+				.then(response => response.json())
+				.then(data => {
+					resultadoBusqueda.style.display = 'block';
+					
+					if (data.status === 'success' && data.existe) {
+						// ✅ USUARIO ENCONTRADO
+						resultadoBusqueda.textContent = `✅ Usuario encontrado: ${data.nombre_completo}. Complete el registro.`;
+						resultadoBusqueda.className = 'alert alert-success';
+						
+						// Habilitar campos y asignar DNI al input hidden para el POST
+						dniHiddenInput.value = data.dni;
+						oficinaSelect.disabled = false;
+						btnRegistrarEntrada.disabled = false;
+						
+						// Enfocar la selección de oficina para continuar
+						oficinaSelect.focus();
+
+					} else if (data.status === 'success' && !data.existe) {
+						// ⚠️ USUARIO NO ENCONTRADO
+						resultadoBusqueda.textContent = `❌ Usuario no existe. Use el botón "Nuevo" para registrar a la persona.`;
+						resultadoBusqueda.className = 'alert alert-danger';
+					
+					} else {
+						// ❌ ERROR INTERNO DE VISTA
+						resultadoBusqueda.textContent = `❌ Error en la búsqueda: ${data.message}`;
+						resultadoBusqueda.className = 'alert alert-danger';
+					}
+				})
+				.catch(error => {
+					// ❌ ERROR DE RED O SERVIDOR
+					resultadoBusqueda.style.display = 'block';
+					resultadoBusqueda.textContent = `❌ Error de conexión al servidor: ${error}`;
+					resultadoBusqueda.className = 'alert alert-danger';
+				});
+			});
+
+			// 2. Escuchar cambios en el input del DNI para resetear el estado
+			dniSearchInput.addEventListener('input', resetFormState);
+		});
+	</script>
 </body>
 </html>

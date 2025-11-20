@@ -4,61 +4,77 @@
 {% block title %} Visitas {% endblock %}
 
 {% block content %}
-    <!-- MAIN -->
     <div class="main">
-        <!-- MAIN CONTENT -->
         <div class="main-content">
             <div class="container-fluid">
+                
                 <div class="row">
                     <div class="col-md-12">
-                        <!-- Panels -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div class="alert alert-{{ message.tags }} alert-dismissible" role="alert">
+                                    <button type="button" class="close" data-dismiss="alert" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                                    {{ message }}
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12">
                         <div class="panel">
                             <div class="panel-heading">
-                                <h3 class="panel-title">Visitas</h3>
+                                <h3 class="panel-title">Registro de Visitas</h3>
                             </div>
                             <div class="panel-body container">
+                                
                                 <div class="row">
                                     <div class="col-md-9"></div>
-                                    
                                     <div class="col-md-3">
-                                        <button type="button" class="btn btn-danger btn-bottom center-block">Nuevo</button>
+                                        <a href="{% url 'mostrar_registro_usuario_url' %}" class="btn btn-danger btn-bottom center-block">Nuevo</a>
                                     </div>
-
-                                    <div class="col-md-4 input-group">
-                                        <input class="form-control" type="text" placeholder="Ingrese DNI">
-                                        <span class="input-group-btn"><button class="btn btn-danger" type="button">Buscar</button></span>
-                                    </div>
-                                    
                                 </div>
+                                
                                 <br>
-                                <br>
-                                <div class="row">
-                                    <div class="col-md-5">
-                                        <!-- TIMELINE -->
-                                        <div class="panel-body">
-                                            <ul class="list-unstyled activity-list">
-                                                <li>
-                                                    <img src="{% static 'img/user1.png' %}" alt="Avatar" class="img-circle pull-left avatar">
-                                                    <p><a href="#">Michael</a> has achieved 80% of his completed tasks <span class="timestamp">20 minutes ago</span></p>
-                                                </li>                     
-                                            </ul>
+                                
+                                <form method="POST" action="{% url 'registrar_visita_url' %}" id="form-registro-visita">
+                                    {% csrf_token %}
+                                    <div class="row">
+                                        
+                                        <div class="col-md-4 input-group">
+                                            <input type="hidden" name="dni" id="dni-hidden-input" required> 
+                                            
+                                            <input class="form-control" type="text" id="dni-search-input" placeholder="Ingrese DNI" required>
+                                            <span class="input-group-btn">
+                                                <button class="btn btn-primary" type="button" id="btn-buscar-dni">Buscar</button>
+                                            </span>
                                         </div>
-                                        <!-- END TIMELINE -->                                   
+                                        
+                                        <div class="col-md-4">
+                                            <select name="oficina_id" id="oficina-select" class="form-control" required disabled>
+                                                <option value="">Seleccione una oficina</option>
+                                                {% for oficina in oficinas %}
+                                                    <option value="{{ oficina.id }}">{{ oficina.f_nombre }} - {{ oficina.f_sede.f_nombre }}</option>
+                                                {% endfor %}
+                                            </select>
+                                        </div>
+                                        
+                                        <div class="col-md-3">
+                                            <button type="submit" id="btn-registrar-entrada" class="btn btn-danger btn-bottom center-block" disabled>Registrar Entrada</button>
+                                        </div>
                                     </div>
-                                    <br>
-                                    <br>
-                                    <div class="col-md-4">
-                                        <select name="oficina" class="form-control">
-                                            <option value="">Seleccione una oficina</option>
-                                            {% for oficina in oficinas %}
-                                                <option value="{{ oficina.id }}">{{ oficina.nombre }} - {{ oficina.sede.nombre }}</option>
-                                            {% endfor %}
-                                        </select>
-                                    </div>
-                                    <div class="col-md-3">
-                                        <button type="button" class="btn btn-danger btn-bottom center-block">Registrar</button>
+                                </form>
+                                
+                                <div class="row" style="margin-top: 15px;">
+                                    <div class="col-md-12">
+                                        <p id="resultado-busqueda" class="alert" style="display:none;"></p>
                                     </div>
                                 </div>
+                                
+                                <br>
+                                <hr>
+                                
                                 <div class="row">
                                     <table class="table table-striped">
                                         <thead>
@@ -66,63 +82,50 @@
                                                 <th>DNI</th>
                                                 <th>Apellidos y Nombre</th>
                                                 <th>Oficina</th>
-                                                <th>Fecha &amp; Hora</th>
+                                                <th>Fecha &amp; Hora Entrada</th>
                                                 <th>Estado</th>
                                             </tr>
                                         </thead>
                                         <tbody>
-                                            <tr>
-                                                <td><a href="#">763648</a></td>
-                                                <td>Steve</td>
-                                                <td>$122</td>
-                                                <td>Oct 21, 2016</td>
-                                                <td><span class="label label-success">COMPLETED</span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><a href="#">763649</a></td>
-                                                <td>Amber</td>
-                                                <td>$62</td>
-                                                <td>Oct 21, 2016</td>
-                                                <td><span class="label label-warning">PENDING</span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><a href="#">763650</a></td>
-                                                <td>Michael</td>
-                                                <td>$34</td>
-                                                <td>Oct 18, 2016</td>
-                                                <td><span class="label label-danger">FAILED</span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><a href="#">763651</a></td>
-                                                <td>Roger</td>
-                                                <td>$186</td>
-                                                <td>Oct 17, 2016</td>
-                                                <td><span class="label label-success">SUCCESS</span></td>
-                                            </tr>
-                                            <tr>
-                                                <td><a href="#">763652</a></td>
-                                                <td>Smith</td>
-                                                <td>$362</td>
-                                                <td>Oct 16, 2016</td>
-                                                <td><span class="label label-success">SUCCESS</span></td>
-                                            </tr>
+                                            {% if visitas_activas %}
+                                                {% for visita in visitas_activas %}
+                                                    <tr>
+                                                        <td>{{ visita.f_usuario.f_dni }}</td>
+                                                        <td>{{ visita.f_usuario.f_apellido_paterno }} {{ visita.f_usuario.f_apellido_materno }}, {{ visita.f_usuario.f_nombre }}</td>
+                                                        <td>{{ visita.f_oficina_destino.f_nombre }}</td>
+                                                        <td>{{ visita.f_entrada|date:"d/m/Y H:i:s" }}</td>
+                                                        <td>
+                                                            {% if visita.f_salida %}
+                                                                <span class="label label-success">FINALIZADA</span>
+                                                            {% else %}
+                                                                <span class="label label-warning">ACTIVA</span>
+                                                                <form method="POST" action="{% url 'registrar_salida_url' visita.id %}" style="display:inline; margin-left: 10px;">
+                                                                    {% csrf_token %}
+                                                                    <button type="submit" class="btn btn-xs btn-default">Registrar Salida</button>
+                                                                </form>
+                                                            {% endif %}
+                                                        </td>
+                                                    </tr>
+                                                {% endfor %}
+                                            {% else %}
+                                                <tr>
+                                                    <td colspan="5" class="text-center">No hay visitas activas registradas.</td>
+                                                </tr>
+                                            {% endif %}
                                         </tbody>
                                     </table>
                                 </div>
                             </div>
                             <div class="panel-footer">
                                 <div class="row">
-                                    <div class="col-md-6"><span class="panel-note"><i class="fa fa-clock-o"></i> Last 24 hours</span></div>
-                                    <!-- <div class="col-md-6 text-right"><a href="#" class="btn btn-danger">View All Purchases</a></div> -->
+                                    <div class="col-md-6"><span class="panel-note"><i class="fa fa-clock-o"></i> Registros en tiempo real</span></div>
                                 </div>
                             </div>
                         </div>
-                        <!-- End Panels -->
                     </div>
                 </div>
             </div>
         </div>
-        <!-- END MAIN CONTENT -->
     </div>
-    <!-- END MAIN -->   
 {% endblock %}
+

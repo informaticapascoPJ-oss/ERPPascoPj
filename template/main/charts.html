@@ -1,62 +1,34 @@
 {% extends 'main/base.html' %}
 {% load static %}
 
-{% block title %} Dashboard {% endblock %}
+{% block title %} Reporte Gráfico de Audiencias {% endblock %}
 
 {% block content %}
-	<!-- MAIN -->
-	<div class="main">
-		<!-- MAIN CONTENT -->
-		<div class="main-content">
-			<div class="container-fluid">
-				<h3 class="page-title">Charts</h3>
-				<div class="row">
-					<div class="col-md-6">
-						<div class="panel">
-							<div class="panel-heading">
-								<h3 class="panel-title">Line Chart</h3>
-							</div>
-							<div class="panel-body">
-								<div id="demo-line-chart" class="ct-chart"></div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6">
-						<div class="panel">
-							<div class="panel-heading">
-								<h3 class="panel-title">Bar Chart</h3>
-							</div>
-							<div class="panel-body">
-								<div id="demo-bar-chart" class="ct-chart"></div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div class="row">
-					<div class="col-md-6">
-						<div class="panel">
-							<div class="panel-heading">
-								<h3 class="panel-title">Area Chart</h3>
-							</div>
-							<div class="panel-body">
-								<div id="demo-area-chart" class="ct-chart"></div>
-							</div>
-						</div>
-					</div>
-					<div class="col-md-6">
-						<div class="panel">
-							<div class="panel-heading">
-								<h3 class="panel-title">Multiple Chart</h3>
-							</div>
-							<div class="panel-body">
-								<div id="multiple-chart" class="ct-chart"></div>
-							</div>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		<!-- END MAIN CONTENT -->
-	</div>
-	<!-- END MAIN CONTENT -->
+    <div class="main">
+        <div class="main-content">
+            <div class="container-fluid">
+                <h3 class="page-title">Gráfico de Audiencias por Juzgado (Noviembre 2025)</h3>
+                <div class="row">
+                    <div class="col-md-12"> <div class="panel">
+                            <div class="panel-heading">
+                                <h3 class="panel-title">Distribución de Audiencias por Día y Juzgado</h3>
+                            </div>
+                            <div class="panel-body">
+                                <div id="demo-bar-chart" class="ct-chart"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        // Esta variable global contendrá los datos procesados en Python/Django
+        var AUDIENCIAS_CHART_DATA = {{ chart_data_json|safe }};
+        // El filtro |safe es crucial aquí ya que 'chart_data_json' es JSON seguro
+    </script>
+{% endblock %}
+
+{% block script_personalizado %} 
+    <script src="{% static 'App/js/charts-script.js' %}"></script>
 {% endblock %}

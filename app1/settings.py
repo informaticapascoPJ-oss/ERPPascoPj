@@ -96,7 +96,21 @@ DATABASES = {
         'PASSWORD': '1nform4t1c4',
         'HOST': 'localhost',
         'PORT': '5432',
-    }
+    },
+
+    'sqlanywhere': {  # Base secundaria SQL Anywhere
+        'ENGINE': 'sql_server.pyodbc',  # Se puede usar pyodbc
+        'NAME': 'sij11_001_29_01',
+        'USER': 'dba',
+        'PASSWORD': 'sql',
+        'HOST': '172.17.160.62',
+        'PORT': '7000',
+        'OPTIONS': {
+            'driver': 'SQL Anywhere 11',
+            # Si quieres, puedes incluir la cadena completa de conexión aquí
+            # 'dsn': '', 
+        },
+    },
 }
 
 

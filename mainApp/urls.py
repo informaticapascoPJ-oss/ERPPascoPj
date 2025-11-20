@@ -15,8 +15,19 @@ urlpatterns = [
     # ------- Fin Reportes -------
     
     # ------ Paginas de Visitas ------
-    path('visitas/', views.visitas, name='visitas'),
+    path('visitas/', views.visitas, name='visitas_url'),
     # ------- Fin Visitas -------
+
+    # NUEVA URL para buscar el DNI vía AJAX
+    path('api/buscar_usuario/', views.buscar_usuario_por_dni, name='buscar_usuario_dni_url'),
+
+    # Registro de Usuario (Página Separada)
+    path('usuario/registro/', views.mostrar_registro_usuario, name='mostrar_registro_usuario_url'),
+    path('usuario/registrar/', views.registrar_usuario, name='registrar_usuario_url'),
+    
+    # Registro de Visita (Lógica principal en la página 'visitas')
+    path('visitas/registrar_entrada/', views.registrar_visita, name='registrar_visita_url'),
+    path('visitas/registrar_salida/<int:visita_id>/', views.registrar_salida, name='registrar_salida_url'),
 
     path('charts/', views.charts, name='charts'),
     path('panels/', views.panels, name='panels'),

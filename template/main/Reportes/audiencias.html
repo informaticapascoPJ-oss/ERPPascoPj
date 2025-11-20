@@ -1,0 +1,114 @@
+{% extends 'main/base.html' %}
+{% load static %}
+
+{% block title %} Reporte de Audiencias {% endblock %}
+
+{% block content %}
+<div class="main">
+    <div class="main-content">
+        <div class="container-fluid">
+            
+            <div class="panel panel-headline">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Reporte de Audiencias Judiciales</h3>
+                    <p class="panel-subtitle">Datos de Audiencias del 17/11/2025 (Periodo Fijo de la Consulta)</p>
+                </div>
+                <div class="panel-body">
+                    <div class="row">
+                        </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <div class="panel">
+                        <div class="panel-heading">
+                            <h3 class="panel-title">Detalle de Audiencias Programadas y Realizadas</h3>
+                            <div class="right">
+                                <button type="button" class="btn-toggle-collapse"><i class="lnr lnr-chevron-up"></i></button>
+                            </div>
+                        </div>
+                        <div class="panel-body no-padding">
+                            
+                            {% if messages %}
+                                <div style="padding: 15px;">
+                                {% for message in messages %}
+                                    <div class="alert alert-{{ message.tags }}">
+                                        {{ message }}
+                                    </div>
+                                {% endfor %}
+                                </div>
+                            {% endif %}
+
+                            {% if data_audiencias %}
+                                <div class="table-responsive">
+                                    <table class="table table-striped table-hover">
+                                        <thead>
+                                            <tr>
+                                                <th>Distrito Judicial</th>
+                                                <th>Sede</th>
+                                                <th>Dependencia</th>
+                                                <th>Nro. Expediente</th>
+                                                <th>Tipo Audiencia</th>
+                                                <th>Inicio</th>
+                                                <th>Término</th>
+                                                <th>Estado Prog.</th>
+                                                <th>Estado Realizada</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            {% for audiencia in data_audiencias %}
+                                                <tr>
+                                                    <td>{{ audiencia.DISTRITO_JUDICIAL }}</td>
+                                                    <td>{{ audiencia.SEDE }}</td>
+                                                    <td>{{ audiencia.NOMBRE_DEPENDENCIA_SIJ }}</td>
+                                                    <td><strong>{{ audiencia.NRO_EXPEDIENTE }}</strong></td>
+                                                    <td>{{ audiencia.TIPO_AUDIENCIA }}</td>
+                                                    
+                                                    <td>{{ audiencia.INICIO_AUDIENCIA|date:"Y-m-d H:i" }}</td>
+                                                    <td>{{ audiencia.TERMINO_AUDIENCIA|date:"Y-m-d H:i" }}</td>
+                                                    
+                                                    <td>
+                                                        <span class="label 
+                                                            {% if audiencia.PROGRAMADA_ESTADO == 'PROGRAMADA' %}label-info
+                                                            {% elif audiencia.PROGRAMADA_ESTADO == 'CADUCADA' %}label-warning
+                                                            {% elif audiencia.PROGRAMADA_ESTADO == 'ANULADA' %}label-danger
+                                                            {% else %}label-success
+                                                            {% endif %}">
+                                                            {{ audiencia.PROGRAMADA_ESTADO }}
+                                                        </span>
+                                                    </td>
+                                                    
+                                                    <td>
+                                                        <span class="label 
+                                                            {% if audiencia.REALIZADA_ESTADO == 'CONCLUIDA' %}label-success
+                                                            {% elif audiencia.REALIZADA_ESTADO == 'NO REALIZADA' %}label-danger
+                                                            {% else %}label-warning
+                                                            {% endif %}">
+                                                            {{ audiencia.REALIZADA_ESTADO }}
+                                                        </span>
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            {% else %}
+                                <div style="padding: 15px;">
+                                    <p class="alert alert-info">No se encontraron audiencias para el periodo consultado.</p>
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="panel-footer">
+                            <div class="row">
+                                <div class="col-md-12 text-right">
+                                    <a href="#" class="btn btn-primary">Ver Reporte Completo</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+    </div>
+</div>
+{% endblock %}
